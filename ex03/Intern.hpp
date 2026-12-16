@@ -4,8 +4,14 @@
 class Intern
 {
 	public:
+	Intern();
+	Intern(Intern const & original);
 
-	protected:
+	virtual ~Intern();
+
+	Intern& operator=(Intern const & original);
+
+	// void	makeForm(param1, param2) const;
 };
 
 #endif
