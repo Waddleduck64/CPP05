@@ -1,5 +1,6 @@
 #include "RobotomyRequestForm.hpp"
 #include "AForm.hpp"
+#include <cstdlib>
 
 RobotomyRequestForm::RobotomyRequestForm(std::string_view target): AForm("RobotomyRequestForm", 72, 45), _target(target)
 {}
@@ -22,7 +23,12 @@ RobotomyRequestForm& RobotomyRequestForm::operator=(RobotomyRequestForm const & 
 void	RobotomyRequestForm::execute(Bureaucrat const & executor) const
 {
 	executionCheck(executor);
-	// perform execution
+	std::cout << "*drilling noises*" << std::endl;
+	unsigned int r = std::rand();
+	if (r % 2)
+		std::cout << _target << " has been robotomized successfully." << std::endl;
+	else
+		std::cout << _target << "'s robotomy failed." << std::endl;
 }
 
 /*		Private		*/
