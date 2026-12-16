@@ -1,4 +1,6 @@
 #include "Intern.hpp"
+#include "AForm.hpp"
+#include <string>
 
 Intern::Intern()
 {}
@@ -14,5 +16,7 @@ Intern& Intern::operator=(Intern const & original)
 	return *this;
 }
 
-// void	Intern::makeform(param1, param2) const
-// {}
+AForm&	Intern::makeForm(std::string formName, std::string target) const
+{
+	//make the form now please
+}

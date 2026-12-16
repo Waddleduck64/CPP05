@@ -1,6 +1,8 @@
 #ifndef INTERN_HPP
 # define INTERN_HPP
 
+# include "AForm.hpp"
+# include <string>
 class Intern
 {
 	public:
@@ -11,7 +13,7 @@ class Intern
 
 	Intern& operator=(Intern const & original);
 
-	// void	makeForm(param1, param2) const;
+	AForm&	makeForm(std::string formName, std::string target) const;
 };
 
 #endif
