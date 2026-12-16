@@ -1,6 +1,7 @@
 #include "Bureaucrat.hpp"
 #include "AForm.hpp"
 #include <iostream>
+#include <stdexcept>
 
 Bureaucrat::Bureaucrat(std::string_view name, size_t grade): _name(name), _grade(grade)
 {
@@ -56,6 +57,25 @@ void	Bureaucrat::signForm(AForm & form) const
 		return;
 	}
 	std::cout << this->_name << " signed " << form.getName() << "." << std::endl;
+}
+
+void	Bureaucrat::executeForm(AForm & form) const
+{
+	try
+	{
+		form.execute(*this);
+	}
+	catch (std::runtime_error const & e)
+	{
+		std::cout << this->_name << " couldn't execute " << form.getName() << " because of the following reason: " <<  e.what() << std::endl;
+		return;
+	}
+	catch (...)
+	{
+		std::cout << this->_name << " couldn't execute " << form.getName() << " because of an unknown reason." << std::endl;
+		return;
+	}
+	std::cout << this->_name << " executed " << form.getName() << "." << std::endl;
 }
 
 std::string	const &	Bureaucrat::getName() const

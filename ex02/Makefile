@@ -29,6 +29,9 @@ debug :
 fsan :
 	$(MAKE) re DEBUG=1 FSAN=1
 
+unshrub :
+	rm *_shrubbery
+
 -include $(DEPS)
 
-.PHONY : all clean fclean re debug fsan
+.PHONY : all clean fclean re debug fsan unshrub

@@ -18,67 +18,22 @@ int	main()
 
 	std::cout << big_chungus << '\n' << medium_chungus << '\n' << shrub << '\n' << bot << '\n' << joe << '\n' << std::endl;
 
-	// medium_chungus.signForm(shrub);
-	// std::cout << shrub << std::endl;
-	// big_chungus.signForm(shrub);
-	// std::cout << shrub << std::endl;
-
-	big_chungus.signForm(shrub);
-	try
-	{
-		shrub.execute(big_chungus);
-	}
-	catch (AForm::FormNotSignedException const & e)
-	{
-		std::cout << big_chungus.getName() << " couldn't execute \"" << shrub.getName() << "\" because: " << e.what() << std::endl;
-	}
-	catch (AForm::GradeTooLowException const & e)
-	{
-		std::cout << big_chungus.getName() << " couldn't execute \"" << shrub.getName() << "\" because: " << e.what() << std::endl;
-	}
+	medium_chungus.executeForm(shrub);
+	medium_chungus.signForm(shrub);
+	medium_chungus.executeForm(shrub);
+	std::cout << std::endl;
 
 	medium_chungus.signForm(bot);
-	try
-	{
-		bot.execute(medium_chungus);
-	}
-	catch (AForm::FormNotSignedException const & e)
-	{
-		std::cout << medium_chungus.getName() << " couldn't execute \"" << bot.getName() << "\" because: " << e.what() << std::endl;
-		big_chungus.signForm(bot);
-	}
-	catch (AForm::GradeTooLowException const & e)
-	{
-		std::cout << medium_chungus.getName() << " couldn't execute \"" << bot.getName() << "\" because: " << e.what() << std::endl;
-	}
+	medium_chungus.executeForm(bot);
+	std::cout << std::endl;
 
 	medium_chungus.signForm(joe);
-	try
-	{
-		joe.execute(medium_chungus);
-		return 0;
-	}
-	catch (AForm::FormNotSignedException const & e)
-	{
-		std::cout << medium_chungus.getName() << " couldn't execute \"" << joe.getName() << "\" because: " << e.what() << std::endl;
-		big_chungus.signForm(joe);
-	}
-	catch (AForm::GradeTooLowException const & e)
-	{
-		std::cout << medium_chungus.getName() << " couldn't execute \"" << joe.getName() << "\" because: " << e.what() << std::endl;
-	}
+	medium_chungus.executeForm(joe);
+	std::cout << std::endl;
 
-	try
-	{
-		joe.execute(big_chungus);
-		return 0;
-	}
-	catch (AForm::FormNotSignedException const & e)
-	{
-		std::cout << big_chungus.getName() << " couldn't execute \"" << joe.getName() << "\" because: " << e.what() << std::endl;
-	}
-	catch (AForm::GradeTooLowException const & e)
-	{
-		std::cout << big_chungus.getName() << " couldn't execute \"" << joe.getName() << "\" because: " << e.what() << std::endl;
-	}
+	big_chungus.signForm(joe);
+	big_chungus.executeForm(joe);
+	std::cout << std::endl;
+
+	std::cout << shrub << '\n' << bot << '\n' << joe << std::endl;
 }
