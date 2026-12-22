@@ -25,22 +25,22 @@ class AForm
 	size_t				getSignGrade() const;
 	size_t				getExecGrade() const;
 
-	class GradeTooHighException : public std::runtime_error
+	class GradeTooHighException : public std::out_of_range
 	{
 		public:
-			GradeTooHighException() : std::runtime_error("This grade is too high.") {}
+			GradeTooHighException() : std::out_of_range("This grade is too high.") {}
 	};
 
-	class GradeTooLowException : public std::runtime_error
+	class GradeTooLowException : public std::out_of_range
 	{
 		public:
-			GradeTooLowException() : std::runtime_error("This grade is too low.") {}
+			GradeTooLowException() : std::out_of_range("This grade is too low.") {}
 	};
 
-	class FormNotSignedException : public std::runtime_error
+	class FormNotSignedException : public std::out_of_range
 	{
 		public:
-			FormNotSignedException() : std::runtime_error("This form has not been signed yet.") {}
+			FormNotSignedException() : std::out_of_range("This form has not been signed yet.") {}
 	};
 
 	protected:

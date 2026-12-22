@@ -25,16 +25,16 @@ class Bureaucrat
 	std::string const &	getName() const;
 	size_t				getGrade() const;
 
-	class GradeTooHighException : public std::runtime_error
+	class GradeTooHighException : public std::out_of_range
 	{
 		public:
-			GradeTooHighException() : std::runtime_error("The grade cannot be this high.") {}
+			GradeTooHighException() : std::out_of_range("The grade cannot be this high.") {}
 	};
 
-	class GradeTooLowException : public std::runtime_error
+	class GradeTooLowException : public std::out_of_range
 	{
 		public:
-			GradeTooLowException() : std::runtime_error("The grade cannot be this low.") {}
+			GradeTooLowException() : std::out_of_range("The grade cannot be this low.") {}
 	};
 
 	protected:

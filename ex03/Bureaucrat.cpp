@@ -65,7 +65,7 @@ void	Bureaucrat::executeForm(AForm & form) const
 	{
 		form.execute(*this);
 	}
-	catch (std::runtime_error const & e)
+	catch (std::out_of_range const & e)
 	{
 		std::cout << this->_name << " couldn't execute " << form.getName() << " because of the following reason: " <<  e.what() << std::endl;
 		return;
